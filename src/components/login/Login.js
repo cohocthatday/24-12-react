@@ -1,15 +1,13 @@
 import React, { useState } from "react";
 import "./styles.css";
 import { useNavigate } from "react-router-dom";
-import Stack from "@mui/material/Stack";
-import Button from "@mui/material/Button";
-import Rating from "@mui/material/Rating";
+
 
 function Login() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [value, setValue] = React.useState(2);
+
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,7 +21,7 @@ function Login() {
 
   return (
     <div className="login-page">
-      <h2>Login Page</h2>
+      
       <form className="login-form" onSubmit={handleSubmit}>
         <div className="form-item">
           <label>Email</label>
@@ -45,19 +43,7 @@ function Login() {
         </div>
         <button type="submit">Login</button>
       </form>
-      <Stack spacing={2} direction="row">
-        <Button variant="text">Text</Button>
-        <Button variant="contained">Contained</Button>
-        <Button variant="outlined">Outlined</Button>
-      </Stack>
-      <Rating
-        name="simple-controlled"
-        value={value}
-        max={10}
-        onChange={(event, newValue) => {
-          setValue(newValue);
-        }}
-      />
+     
     </div>
   );
 }

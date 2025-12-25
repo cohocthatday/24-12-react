@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import "./styles.css";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { Card, CardContent, Typography, Grid } from "@mui/material";
+
+
 
 function DashboardPage() {
   const navigate = useNavigate();
@@ -49,10 +52,11 @@ function DashboardPage() {
     getProducts();
   }, []);
 
+
   return (
     <div className="dashboard-page">
       <div className="header">
-        <h2>Dashboard Page</h2>
+        
         <ul className="navbar">
           <li onClick={() => setTabActive("user")}>Quản lý người dùng</li>
           <li onClick={() => setTabActive("product")}>Quản lý sản phẩm</li>
@@ -65,22 +69,39 @@ function DashboardPage() {
         ) : (
           <>
             {tabActive === "user" && (
-              <div>
+              <Grid container spacing={2}>
                 {users.map((user) => (
-                  <div key={user.id}>
-                    <p>{user.email}</p>
-                  </div>
+                  <Grid item xs={12} md={4} key={user.id}>
+                    <Card>
+                      <CardContent>
+                        <Typography variant="h6">ID: {user.id}</Typography>
+                        <Typography>Email: {user.email}</Typography>
+                        <Typography>Username: {user.username}</Typography>
+                        <Typography>Password: {user.password}</Typography>
+
+                      </CardContent>
+                    </Card>
+                  </Grid>
                 ))}
-              </div>
+              </Grid>
             )}
             {tabActive === "product" && (
-              <div>
+              <Grid container spacing={2}>
                 {products.map((product) => (
-                  <div key={product.id}>
-                    <p>{product.title}</p>
-                  </div>
+                  <Grid item xs={12} md={4} key={product.id}>
+                    <Card>
+                      <CardContent>
+                        <img src={product.image} alt={product.title} />
+                        <Typography variant="h6">{product.title}</Typography>
+                        <Typography>Price: {product.price}</Typography>
+                        <Typography>Category: {product.category}</Typography>
+                        <Typography>Description: {product.description}</Typography>
+
+                      </CardContent>
+                    </Card>
+                  </Grid>
                 ))}
-              </div>
+              </Grid>
             )}
           </>
         )}
